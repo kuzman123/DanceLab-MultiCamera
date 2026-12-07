@@ -2,9 +2,13 @@
 
 > **digiCamControl is required for real camera operation.** Keep it running for real captures, camera preview, motion detection and camera calibration. Rehearsal and simulated calibration work without it. [Download digiCamControl](https://www.digicamcontrol.com/download) · [Installation instructions](#install-and-configure-digicamcontrol)
 
-Photograph movement with one DigiCamControl-compatible camera at a time. Save separate timing profiles for different cameras and USB setups. Calibration uses a moving stripe on your monitor. **No external light or DMX interface is required.**
+DanceLab helps you photograph a dancer without pressing the shutter for every shot. You can ask it to take a picture every few seconds, follow the beat of a song, or wait until the dancer finishes a movement and holds a pose.
 
-[Complete operator guide](HOWTO.md) · [Camera setup](HOWTO.md#calibrate-a-camera) · [Validation](HOWTO.md#understand-validation) · [Troubleshooting](HOWTO.md#troubleshooting)
+For example, if you’re photographing a turn, choose **Freeze Pose** and ask the dancer to turn and hold the finish. DanceLab watches the camera’s live view for movement followed by stillness, then tells the camera to take a picture. You can adjust how still the dancer needs to be and how long to wait.
+
+**Multi-Camera** means you can save timing profiles for different cameras and switch between them. You use **one camera at a time**. A moving stripe on your monitor helps estimate shutter delay without a flash.
+
+[Download the Windows release](https://github.com/kuzman123/DanceLab-MultiCamera/releases/latest) · [Complete operator guide](HOWTO.md) · [Camera setup](HOWTO.md#calibrate-a-camera) · [Validation](HOWTO.md#understand-validation) · [Troubleshooting](HOWTO.md#troubleshooting)
 
 > **Testing status** — Automated tests use simulated cameras and synthetic images. The screen method still needs verification on physical cameras. A passing result measures consistency and can include a systematic display delay.
 
