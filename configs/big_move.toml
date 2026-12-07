@@ -1,0 +1,63 @@
+# ==========================================================
+#  03 BIG MOVE - shoot only on big movements
+#  Small movements (breathing, hair, fabric, hand wiggles) are ignored.
+# ==========================================================
+
+[session]
+folder = "C:/DanceLab-MultiCamera/BigMove"
+filename_template = "Move_[Counter 4 digit]"
+
+[camera]
+shutter = "1/250"
+iso = "800"                  # fixed: otherwise the last script's ISO carries over
+aperture = ""
+capture_command = "liveview_capture"     # live view stays on for detection; capturenoaf also works on most mirrorless
+restart_liveview_after_capture = false   # true if your camera drops live view after each shot (some DSLRs)
+stop_liveview_at_end = true
+
+[trigger]
+# >>> THE MAIN KNOB <<<
+# threshold = how much of the dancer's silhouette must change (in ~150 ms) to count as a BIG move.
+#   ~2-8   : breathing, fabric, small hand moves     (ignored at the default)
+#   ~10-20 : clear arm / head gestures
+#   ~20-50+: jumps, spins, kicks, travelling steps
+# Raise it to catch only the biggest moves; lower it to catch more. Measure YOUR values
+# with tools/motion_meter.py - lighting, distance and costume change the numbers.
+threshold = 8.0              # tested 2026-11-30, no green screen, room light on. Green screen: ~20
+max_threshold = 0            # 0 = off. e.g. 60 = skip the most violent moment (motion blur)
+confirm_updates = 1          # live view updates in a row above threshold. 2 filters glitches but missed real moves at 8%
+cooldown_s = 1.5             # after a shot, ignore motion this long (one gesture = one shot)
+burst_frames = 1             # frames per trigger. 3-5 = better chance to catch the peak of a jump
+burst_interval_s = 0.35      # time between burst frames (camera must keep up)
+arm_delay_s = 3.0            # settle time after start before triggers are allowed
+show_meter = true            # live motion bar in the console
+
+[motion]
+method = "difference"         # greenscreen | difference (no green screen). tested 2026-11-30, no green screen, room light on
+score_mode = "body"          # body = % of the dancer that changed (zoom independent) | frame = % of image
+compare_ms = 150             # compare the silhouette with how it looked this long ago
+green_min = 60               # green screen detection: minimum green value (0-255)
+green_dominance = 25         # green must exceed red AND blue by this much
+smooth = 1                   # mask smoothing (0-3). Higher = less noise from smoke / grain
+min_body_percent = 0.5       # ignore motion if the dancer covers less than this % of frame (empty stage)
+roi = [0.0, 0.0, 1.0, 1.0]   # region to watch: [left, top, right, bottom] as 0..1 fractions
+pixel_threshold = 12         # difference method only (25 missed moves in dim live view)
+analysis_width = 160
+max_fps = 25
+
+[light]
+sync = "window"              # window (sharp, fast shutter) | inside (slow shutter + short flash)
+level = 1.0
+segments = "ABCD"
+idle_level = 0.0
+armed_glow = 0.0             # dim glow while waiting for a move (performer sees it's live). e.g. 0.05
+
+[smoke]
+mode = "off"                 # off | before_start | every_seconds   (detection pauses during burst + settle)
+burst_s = 2.0
+every = 60
+settle_s = 5.0
+
+[run]
+max_frames = 0
+max_minutes = 0

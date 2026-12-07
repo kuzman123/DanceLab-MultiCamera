@@ -1,0 +1,78 @@
+# ==========================================================
+#  05 MOTION BEND - slow exposures, light paints the movement
+# ==========================================================
+
+[session]
+folder = "C:/DanceLab-MultiCamera/MotionBend"
+filename_template = "Bend_[Counter 4 digit]"
+
+[camera]
+shutter = "0.5"              # 0.5 or 1 (seconds). Longer = longer trails. Keep the studio DARK.
+iso = "100"
+aperture = ""
+capture_command = "capturenoaf"   # use liveview_capture when trigger.mode = "motion"
+restart_liveview_after_capture = false
+stop_liveview_at_end = true
+
+[trigger]
+mode = "interval"            # interval = every interval_s | motion = when a big move starts
+interval_s = 3.0             # must be longer than exposure + transfer
+start_delay_s = 3.0
+# used when mode = "motion" (see big_move.toml for explanations):
+threshold = 20.0
+max_threshold = 0
+confirm_updates = 2
+cooldown_s = 1.0
+arm_delay_s = 3.0
+show_meter = true
+
+[light]
+sync = "inside"              # inside = program runs inside the exposure (keep it)
+program = "rear_burst"       # rear_burst | front_burst | comet_in | comet_out | continuous | sweep | pulse_trail
+program_cycle = []           # rotate programs per frame, e.g. ["rear_burst", "comet_in", "sweep"]
+idle_level = 0.0
+
+# rear_burst / front_burst
+trail_level = 0.2            # brightness of the ghost trail
+burst_level = 1.0            # brightness of the sharp burst
+burst_ms = 60                # burst length (shorter = sharper, min ~25 ms)
+
+# comet_in / comet_out
+ramp_low = 0.0
+ramp_high = 1.0
+ramp_curve = "ease_in"       # linear | ease_in | ease_out | smooth | exp
+
+# continuous / sweep
+level = 0.6
+sweep_order = "AB"           # this box: A = left lamp, B = right lamp. "AB" = left->right, "BA" = right->left
+sweep_mode = "single"        # single = one segment at a time | build = segments add up
+
+# pulse_trail (trail_level is the soft trail between pulses)
+pulse_hz = 6
+pulse_count = 0              # >0 = exact number of pulses spread over the exposure
+pulse_ms = 30
+
+segments = "ABCD"            # segments used by burst / comet / continuous / pulse programs
+
+[motion]
+method = "greenscreen"
+score_mode = "body"
+compare_ms = 150
+green_min = 60
+green_dominance = 25
+smooth = 1
+min_body_percent = 0.5
+roi = [0.0, 0.0, 1.0, 1.0]
+pixel_threshold = 25
+analysis_width = 160
+max_fps = 25
+
+[smoke]
+mode = "off"                 # off | before_start | every_frames | every_seconds
+burst_s = 2.0
+every = 10
+settle_s = 4.0
+
+[run]
+max_frames = 0
+max_minutes = 0

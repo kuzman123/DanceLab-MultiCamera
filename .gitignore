@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+logs/
+camera_profiles.json
+camera_profiles.tmp
+panel_presets.json
+panel_presets.tmp

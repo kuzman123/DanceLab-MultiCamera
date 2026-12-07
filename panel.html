@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DanceLab Multi-Camera · Console</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101214;color:#eff1ed;font:16px 'Segoe UI',sans-serif;--a:#bcf56c;--l:1px solid #34383b}header,footer,.row,aside label,section{display:flex;align-items:center;justify-content:space-between;gap:16px}header,footer{padding:20px 3vw;border-bottom:var(--l)}strong{font-size:24px;letter-spacing:-1px}b,output{color:var(--a)}small,output,.axis,em{font:12px Consolas,monospace;letter-spacing:1px;text-transform:uppercase;color:#b0b9be}main{display:grid;grid-template-columns:195px 1fr 310px;max-width:1540px;margin:auto;padding:28px 3vw 0;gap:2.5vw}nav,article,aside{min-width:0}button{font:inherit;cursor:pointer;border:0;border-radius:5px;padding:13px;background:#272b2e;color:inherit}button:hover{background:#393e42}button:disabled{cursor:default;opacity:.65}nav button{display:block;width:100%;background:none;text-align:left;margin-top:7px;padding:14px 9px}nav small{margin-right:13px}.on,#go{color:#151913;background:var(--a);font-weight:650}.on small{color:inherit}h1{font-size:clamp(36px,4vw,72px);letter-spacing:-.05em;margin:12px 0 4px;line-height:1.1}p{color:#bbc1c5;margin:8px 0 26px;line-height:1.5}figure{margin:0;background:#191c1f;border:var(--l);padding:22px;border-radius:8px}#plot{height:175px;position:relative;margin:28px 0 12px;background:linear-gradient(#303539 1px,transparent 1px) 0 0/100% 25%,linear-gradient(90deg,#303539 1px,transparent 1px) 0 0/10% 100%;border-bottom:var(--l)}i{position:absolute;bottom:0;background:linear-gradient(#c8fc81,#689e33);border-top:3px solid #e1ffb7}section{border-bottom:var(--l);padding:20px 0}aside{background:#191c1f;padding:22px;border-radius:8px;align-self:start}label{margin:26px 0 9px}input{width:100%;accent-color:var(--a)}output{font-size:16px;color:var(--a)}aside p{font-size:14px;margin:20px 0 0}footer{margin:4vh 3vw 95px;padding:18px 0;border-top:var(--l)}#go{min-width:190px}.stop{background:#ff866c!important}
+:root{color-scheme:dark}button,a,input,select{font-family:inherit}button,a{transition:background .15s}button:disabled{opacity:.48}button:focus-visible,a:focus-visible{outline:2px solid var(--a)}header{padding:13px 3vw;position:sticky;top:0;background:#101214;z-index:4;flex-wrap:wrap}a{color:var(--a);text-decoration:none}#guide{border:var(--l);border-radius:6px;padding:10px 14px;font-weight:600;margin-left:auto}#guide:hover{background:#273121}header button,aside button,.compact{font-size:14px;padding:9px 12px}header small{letter-spacing:.4px}#devices{flex:1;text-align:center}nav small{margin-right:9px}nav button{padding:12px 8px}nav{align-self:start}aside{padding:18px;max-height:calc(100vh - 220px);overflow:auto;scrollbar-width:thin;scrollbar-color:#56605a transparent}input:not([type=range]),select{background:#101214;border:var(--l);padding:9px;border-radius:4px;color:#eef1ed;min-width:0;font-size:15px;width:100%}input[type=number]{width:82px;text-align:right}input[type=range]{margin:0;min-width:45px}label{margin:15px 0 6px;font-size:14px}summary{cursor:pointer;padding:13px 0;color:#cdd6d9}details{margin-top:14px;border-top:var(--l)}.row{gap:9px}aside .row{flex-wrap:nowrap}h1{font-size:clamp(38px,4vw,62px)}p{margin:7px 0 18px}#plot{display:flex;align-items:end;overflow:hidden;height:clamp(118px,19vh,240px);margin:19px 0 12px}#plot i{position:static;flex:1;border:0}#plot i:hover{background:white}figure{padding:18px}#note,#error{color:#ffc286;font-size:14px}#error:empty{display:none}#video{display:block;max-height:280px;width:100%;object-fit:contain;background:black}meter{width:100%;accent-color:var(--a)}#review{padding:15px 3vw 150px;max-width:1540px;margin:auto}#review select{max-width:430px}#strip{display:flex;gap:8px;overflow:auto;padding:12px 0}#strip img{height:84px;width:125px;object-fit:contain;display:block;margin-bottom:6px}#strip button{padding:6px;font:12px Consolas;white-space:nowrap}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:245px;overflow:auto;color:#bdc6ca;line-height:1.6}dialog{background:#191c1f;border:var(--l);border-radius:8px;max-width:92vw}dialog img{max-height:74vh;max-width:85vw}dialog::backdrop{background:#000b}footer{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#181b1d;margin:0;padding:14px 3vw;flex-wrap:wrap;gap:10px}#target{width:auto}#go{min-width:155px}#dark{background:#a3332c;color:white;font-weight:600}#stop{border:1px solid #92645d}#runState{flex:1;min-width:130px;font-size:14px}#runState small{display:block;margin-bottom:3px}#error{max-width:420px}#advance{background:var(--a);color:#101214}#guide span{margin-left:8px}#read{flex-wrap:wrap;gap:8px}#folder{overflow-wrap:anywhere;text-transform:none;letter-spacing:0}#history{flex-wrap:wrap}#previewBox{margin-top:14px}#previewBox .row{margin:8px 0}#notice{color:#ffc286;font-size:14px}
+@media(max-width:1050px){main{grid-template-columns:1fr 300px}nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}nav>small,nav button small{display:none}nav button{width:auto;flex:auto;margin:0;font-size:14px}aside{max-height:none}#review{padding-bottom:190px}header{position:static}}
+@media(max-width:720px){main{display:block}nav{margin-bottom:20px}aside{margin-top:16px}#devices{order:4;flex-basis:100%}footer button,footer select{font-size:14px;padding:10px}#go{min-width:0}#review{padding-bottom:250px}#runState{flex-basis:100%}footer{gap:6px}#target{max-width:138px}header{gap:8px}#guide{padding:9px}#check{font-size:13px}#chartRow{flex-wrap:wrap}#error{max-height:55px;overflow:auto}}
+#plot{background:none;height:auto;display:block;border:0;margin:16px 0 10px}#plot svg{display:block;max-height:280px}#chartRow,.axis{flex-wrap:wrap}#plot rect:hover{stroke:white} @media(max-width:600px){#plot text{font-size:18px}}</style>
+<header><strong><b>///</b> DanceLab</strong><small id="devices">Devices unchecked</small>
+<button id="check">Check devices</button><a id="guide" href="/guide" target="_blank" rel="noopener">Setup &amp; guide <span>↗</span></a></header>
+<main><nav id="modes"></nav>
+<article><small id="k"></small><h1 id="heading"></h1><p id="desc"></p>
+<figure><div class="row" id="chartRow"><small id="chart">Light plan</small><b id="metric"></b></div>
+<div id="plot" role="img" aria-label="Predicted light level over time"></div><div class="row axis"><span>0 ms</span><span id="end"></span></div></figure>
+<section id="read"></section><p id="note"></p><small id="folder"></small>
+<div id="previewBox" hidden><img id="video" alt="Waiting for live view"><div class="row"><small>Motion</small><output id="score"></output></div><meter min="0" max="100" id="meter"></meter></div>
+</article>
+<aside><div class="row"><small>Run settings</small><button id="reset">Reset</button></div>
+<label for="preset">Preset</label><div class="row"><select id="preset"></select><button id="save">Save</button><button id="remove">Delete</button></div>
+<div id="fields"></div><p id="notice"></p><p>Temporary settings. Reset restores the TOML defaults.</p></aside></main>
+<div id="review"><div class="row" id="history"><small>Session review</small><select id="sessions" aria-label="Session history"></select><a id="csv" download>Download CSV</a></div>
+<div id="strip"></div><div class="row"><small id="count"></small><button class="compact" id="refresh">Refresh history</button></div>
+<pre id="log"></pre></div>
+<footer><div id="runState" aria-live="polite"><small id="operation">Idle</small><span id="info">No active session</span></div><div id="error" role="alert"></div>
+<select id="target" aria-label="Capture destination"><option>Rehearsal</option><option>Camera only</option><option>Camera + DMX</option></select>
+<button id="preview">Preview</button><button id="go">Start rehearsal</button><button id="advance" hidden>Start take</button><button disabled id="stop">Stop</button><button disabled id="dark">Blackout</button></footer>
+<dialog id="photo"><div class="row"><span id="caption"></span><button onclick="this.closest('dialog').close()">Close</button></div><img id="large" alt="Captured frame"></dialog>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const descriptions=["Capture a sequence of sharp frames at a fixed interval.","Time frames to selected beats in a WAV track or use a count-in.","Capture movement when its score crosses the threshold.","Wait for a move, then photograph the held pose.","Shape a long exposure with a changing light program.","Freeze several positions in one exposure.","Capture a timed sequence in a numbered take folder."]
+let configs,presets,names,name,values,state={},busy=false,requestId=0,lastLog='',lastReview=0,plan,liveLoading=false
+const pretty=s=>s.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())
+const label=k=>({'cue.enabled':'Pose cue light','cue.lead_s':'Cue lead time (s)','camera.iso':'ISO','music.bpm':'Tempo · BPM','music.audio_file':'WAV path · blank for count-in','light.level_cycle':'Levels · comma-separated, 0–1','capture.every_beats':'Capture every N beats','trigger.mode':'Trigger','motion.method':'Detection','take.between':'Between takes','run.max_frames':'Frame limit · 0 unlimited','run.max_minutes':'Minutes · 0 unlimited','echo.echoes':'Echoes · 0 uses Hz','light.mode':'Take lighting','trigger.threshold':'Motion threshold (%)','trigger.move_threshold':'Move threshold (%)','trigger.still_threshold':'Still threshold (%)'}[k]||pretty(k.split('.')[1]).replace(/ Ms$/,' (ms)').replace(/ S$/,' (s)').replace(/ Hz$/,' (Hz)'))
+async function api(action,data={}){
+ const r=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+ const j=await r.json()
+ if(!r.ok)throw Error(j.error)
+ return j
+}
+function fail(e){$('error').textContent=e.message||String(e)}
+function bind(id,fn){$(id).onclick=async()=>{try{$('error').textContent='';await fn()}catch(e){fail(e)}}}
+function options(el,items){el.replaceChildren(...items.map(([v,t])=>new Option(t,v)))}
+function presetList(key=''){
+ options($('preset'),[['','TOML defaults'],...Object.keys(presets[name]||{}).map(k=>[k,k])])
+ $('preset').value=key
+ $('remove').disabled=!key
+}
+function selectMode(n,v,key=''){
+ name=n; values=structuredClone(v||configs[n].defaults)
+ const m=names.indexOf(n)
+ $('heading').textContent=pretty(n);$('desc').textContent=descriptions[m]
+ $('k').textContent='Mode 0'+(m+1)+' / '+['Interval','Music','Live view','Live view','Light program','Strobe','Timed take'][m]
+ $('folder').textContent=configs[n].folder
+ $('modes').innerHTML='<small>Capture mode</small>'
+ names.forEach((x,j)=>{let b=document.createElement('button');b.innerHTML='<small>0'+(j+1)+'</small>'+pretty(x);b.className=n===x?'on':'';b.onclick=()=>selectMode(x);$('modes').append(b)})
+ presetList(key)
+ $('fields').replaceChildren()
+ const extra=document.createElement('details');extra.innerHTML='<summary>Advanced settings</summary>'
+ const spec=configs[n].spec
+ Object.entries(spec).forEach(([k,r],j)=>{
+  const box=document.createElement('div'),l=document.createElement('label'),row=document.createElement('div')
+  l.textContent=label(k);l.htmlFor=k;row.className='row';box.append(l,row)
+  const numeric=typeof r[0]==='number',choice=Array.isArray(r)&&!numeric
+  let input=document.createElement(choice?'select':'input');input.id=k
+  if(choice)options(input,r.map(x=>[x,typeof x==='boolean'?(x?'On':'Off'):pretty(x)]))
+  if(k==='cue.enabled'){const tip=document.createElement('p');tip.textContent='Three startup blinks, then a soft blink before each shot to signal the dancer to hold still.';box.append(tip)}
+  let slider
+  if(numeric){
+   input.type='number';slider=document.createElement('input');slider.type='range';slider.setAttribute('aria-label',label(k)+' slider')
+   for(const e of [input,slider]){e.min=r[0];e.max=r[1];e.step=r[2];e.value=values[k]}
+   slider.oninput=()=>{input.value=slider.value;input.oninput()};row.append(slider)
+  }
+  input.value=values[k];row.append(input)
+  input.oninput=()=>{
+   if(slider)slider.value=input.value
+   values[k]=numeric?input.valueAsNumber:choice?r[input.selectedIndex]:r==='levels'?input.value.split(',').map(Number):input.value.trim()
+   $('notice').textContent='Unsaved adjustments';draw()
+  }
+  ;(j<3||k.startsWith('camera.')||k.startsWith('run.')?$('fields'):extra).append(box)
+ })
+ if(extra.childElementCount>1)$('fields').append(extra)
+ $('notice').textContent=$('target').options.length===2?'DMX off. Lighting controls simulate effects only.':''
+ draw()
+}
+function visualize(p){
+ const v=values,green='#bcf56c',blue='#80ccfa',amber='#ffc182',muted='#afbbc3'
+ const sec=t=>+t.toFixed(3)+' s'
+ const plot=$('plot')
+ let svg='',title,metric,left,right
+ function line(x,y,X,Y,c='#394046',dash=''){
+  svg+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-dasharray="'+dash+'"/>'
+ }
+ function label(x,y,t,c=muted,a='start'){
+  svg+='<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+a+'">'+t+'</text>'
+ }
+ function box(x,y,w,h,c,opacity=1,tip=''){
+  svg+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+c+'" opacity="'+opacity+'"><title>'+tip+'</title></rect>'
+ }
+ function dot(x,y,c){svg+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'" stroke="#14171a" stroke-width="2"/>'}
+ function curve(points,c){
+  svg+='<polyline fill="none" stroke="'+c+'" stroke-width="2.6" stroke-linejoin="round" points="'+points.map(pt=>pt.join(',')).join(' ')+'"/>'
+ }
+ if(name==='big_move'||name==='freeze_pose'){
+  const freeze=name==='freeze_pose',required=!freeze||v['trigger.require_move']
+  const th=v[freeze?'trigger.move_threshold':'trigger.threshold'],still=v['trigger.still_threshold']||0
+  const max=Math.max(16,th*1.35,still*1.5),y=n=>148-125*n/max
+  title='Example motion · % changed'
+  metric=freeze?'Hold '+sec(v['trigger.hold_s']):v['trigger.burst_frames']+' shot'+(v['trigger.burst_frames']===1?'':'s')+' per trigger'
+  for(let j=0;j<=4;j++)line(58,23+j*31.25,510,23+j*31.25)
+  const pts=[[58,0],[83,1],[111,0.6],[135,2],[155,1.4],[181,6],[205,11],[229,13],[250,11],[269,12],[298,7],[319,3],[344,0],[366,0],[389,0],[420,0],[458,0],[488,0],[510,0]]
+  const crossing=(threshold,down)=>{for(let i=1;i<pts.length;i++){
+   const [x,a]=pts[i-1],[xx,b]=pts[i]
+   if(down&&x<250)continue
+   if(down?a>threshold&&b<=threshold:a<threshold&&b>=threshold)return x+(xx-x)*(threshold-a)/(b-a)
+  }}
+  const rise=crossing(th,false),fall=crossing(th,true)
+  const trigger=freeze?Math.max(269,crossing(still,true)??269):rise
+  const qualifies=!required||rise!==undefined&&(!freeze||(fall-rise)/120>=v['trigger.min_move_s'])
+  if(required){
+   line(58,y(th),510,y(th),amber,'5 4');label(50,y(th)+5,th+'%',amber,'end')
+  }
+  if(freeze){
+   line(58,y(still),510,y(still),green,'4 4')
+   label(58,178,'Still ≤ '+still+'%',green)
+  }
+  if(qualifies){
+   const end=freeze?trigger+v['trigger.hold_s']*120:trigger
+   if(freeze)box(trigger,22,Math.min(end,510)-trigger,126,green,.12)
+   if(end<=510){
+    line(end,19,end,150,green);label(end,14,'Trigger',green,end>480?'end':'middle')
+   }
+   if(!freeze)label(58,178,'Threshold ≥ '+th+'%',amber)
+   label(510,178,freeze?(end>510?'Hold continues →':'Hold complete'):sec(v['trigger.cooldown_s'])+' cooldown',green,'end')
+  }else label(510,178,'No trigger in example',amber,'end')
+  curve(pts.map(([x,n])=>[x,y(n)]),blue)
+  if(qualifies)dot(trigger,y(freeze?Math.min(still,12):th),green)
+  left='0 s';right='3.77 s · illustrative'
+ }else if(name==='beat_lock'){
+  const b=v['music.beats_per_bar'],every=v['capture.every_beats'],offset=v['capture.offset_beats']%every
+  const n=Math.min(32,Math.max(8,b*2,offset+1)),dx=424/n
+  title='Beat grid';metric=v['music.bpm']+' BPM · every '+every
+  label(0,42,'Beat');label(0,104,'Light',amber);label(0,158,'Frame',green)
+  for(let i=0;i<n;i++){
+   const x=84+(i+.5)*dx,hit=i%every===offset,accent=i%b===0
+   line(x,57,x,168,accent?'#58626a':'#34383b')
+   if(n<=16||accent)label(x,42,i%b+1,accent?'white':muted,'middle')
+   const h=60*v[accent?'light.downbeat_level':'light.beat_level']
+   if(hit||v['light.pulse_all_beats'])box(x-dx*.23,119-h,dx*.46,h,amber,.9,'Beat '+(i+1))
+   if(hit)dot(x,153,green)
+  }
+  left='Beat 1';right=sec(n*60/v['music.bpm'])+' · '+n+' beats'
+ }else if(name==='chrono_takes'||name==='pixilation'){
+  const take=name==='chrono_takes',count=take?v['take.frames']:6
+  const n=Math.min(count,v['run.max_frames']||count,24),gap=p.gap
+  const blinks=take?v['light.countdown_blinks']:0,start=blinks?148:92,dx=(504-start)/Math.max(1,n-1)
+  title=take?'Take '+String(v['take.first_take']).padStart(3,'0'):'Interval sequence'
+  metric=n<count&&take?'First '+n+' of '+count:n+' frames · '+sec(gap)+' apart'
+  label(0,44,'Frame',green);label(0,100,'Light',amber);label(0,158,'Time')
+  if(blinks){
+   for(let j=0;j<blinks;j++)box(65+j*70/blinks,89,Math.min(6,50/blinks),13,amber)
+   label(103,76,'Cue ×'+blinks,amber,'middle')
+  }
+  const hold=v['light.mode']==='hold'
+  if(hold)box(start-5,88,(n-1)*dx+10,15,amber,v['light.level'],'Continuous light')
+  for(let j=0;j<n;j++){
+   const x=start+j*dx,t=j*gap
+   line(x,51,x,135,'#414950','3 4')
+   if(n<=13||j%3===0)label(x,27,j+1,green,'middle')
+   dot(x,43,green)
+   if(!hold){
+    const level=take?v['light.level']:v['light.level_cycle'][j%v['light.level_cycle'].length]
+    const h=level*42
+    box(x-4,111-h,8,h,amber,1,sec(t)+' · '+Math.round(level*100)+'%')
+   }
+   if(!take&&v['cue.enabled'])dot(x- Math.min(30,dx*v['cue.lead_s']/gap),122,blue)
+   if(j===0||j===n-1||n<=6&&gap<10)label(x,158,+t.toFixed(2),muted,j===n-1?'end':'middle')
+  }
+  left=hold?'Continuous light':v['cue.enabled']?'Blue · pose cue':'Per-frame light'
+  right=sec((n-1)*gap)+' first to last'
+ }else{
+  const bend=name==='motion_bend',fixture=v['echo.source']==='fixture',span=p.exp
+  title=bend?pretty(v['light.program']):fixture?'Fixture envelope':'Software pulses'
+  metric=bend||fixture?Math.round(p.duration)+' ms light':(v['echo.echoes']||v['echo.hz']+' Hz')+' × '+v['echo.pulse_ms']+' ms'
+  const a=510*Math.min(.49,p.margin/span)
+  for(let j=0;j<=4;j++)line(0,32+j*30,510,32+j*30)
+  for(const x of [0,510-a])box(x,30,a,123,amber,.08,'Timing margin')
+  for(const x of [a,510-a])line(x,26,x,155,amber,'4 4')
+  label(255,17,'Light inside shutter',muted,'middle')
+  const pts=p.samples.map((n,i)=>[a+(510-2*a)*i/399,152-n*116])
+  curve(pts,green)
+  if(v['light.program']==='sweep'){
+   line(255,27,255,152,blue)
+   ;[...v['light.sweep_order']].forEach((s,i)=>label(128+254*i,124,s,blue,'middle'))
+  }
+  label(0,178,'Open');label(510,178,'Close',muted,'end')
+  left='0 ms';right=+span.toFixed(2)+' ms'
+ }
+ $('chart').textContent=title;$('metric').textContent=metric
+ plot.setAttribute('aria-label',[title,metric,left,right].join(', '))
+ plot.innerHTML='<svg viewBox="0 0 520 190" width="100%" style="font:15px Segoe UI,sans-serif" aria-hidden="true">'+svg+'</svg>'
+ plot.nextElementSibling.firstElementChild.textContent=left
+ $('end').textContent=right
+}
+
+async function draw(){
+ const id=++requestId
+ try{
+  const p=await api('timeline',{name,values})
+  if(id!==requestId)return
+  plan=p
+  visualize(p)
+  $('read').innerHTML='<span>'+values['camera.shutter']+' s · ISO '+values['camera.iso']+'</span><small>'+(p.calibrated?p.latency+' ± '+p.jitter+' ms estimated':'Uncalibrated')+'</small>'
+  $('note').textContent=[p.gap?+p.gap.toFixed(2)+' s between frames.':'Motion trigger.',p.inside?p.margin+' ms margin per side.':'',...p.warnings].join(' ')
+  $('folder').textContent=configs[name].folder+(name==='chrono_takes'?'/Take'+String(values['take.first_take']).padStart(3,'0'):'')
+ }catch(e){if(id===requestId){plan=null;$('note').textContent=e.message}}
+}
+
+bind('reset',()=>selectMode(name))
+$('preset').onchange=()=>{const key=$('preset').value;selectMode(name,key?presets[name][key]:null,key)}
+bind('save',async()=>{
+ const key=prompt('Preset name',$('preset').value)?.trim()
+ if(!key||(presets[name]?.[key]&&!confirm('Replace '+key+'?')))return
+ presets=await api('save',{name,values,key});presetList(key);$('notice').textContent='Preset saved'
+})
+bind('remove',async()=>{
+ const key=$('preset').value
+ if(key&&confirm('Delete preset '+key+'?')){
+  presets=await api('delete',{name,key,values:configs[name].defaults});selectMode(name)
+ }
+})
+bind('check',async()=>{
+ $('devices').textContent='Checking DigiCamControl and serial port…'
+ const c=await api('check')
+ $('devices').textContent='DCC '+(c.dcc?'online':'offline')+' · Camera '+(c.camera?'responding':'unknown')+(c.port?' · '+c.port+(c.usb?' detected':' absent'):' · DMX off')
+ if(c.message)fail(c.message)
+})
+$('target').onchange=()=>{$('go').textContent=$('target').selectedIndex?'Start capture':'Start rehearsal'}
+async function launch(preview){
+ if(busy||state.active)return
+ busy=true
+ try{
+  const target=$('target').value
+  const p=await api('timeline',{name,values})
+  if(target!=='Rehearsal'){
+   const msg=preview?'Open camera live view without capture or DMX?':
+    [pretty(name)+' · '+target,values['camera.shutter']+' s · ISO '+values['camera.iso'],$('folder').textContent,
+    'Frame limit: '+(values['run.max_frames']||'unlimited')+' · Minutes: '+(values['run.max_minutes']||'unlimited'),
+    target==='Camera + DMX'?'The blinder may flash repeatedly. Confirm everyone is ready.':'Real shutter. DMX untouched.',...p.warnings,'Start now?'].join('\n')
+   if(!confirm(msg))return
+  }
+  const s=await api('start',{name,values,target,preview,confirm:target})
+  update(s)
+ }finally{busy=false}
+}
+bind('preview',()=>launch(true));bind('go',()=>launch(false))
+for(const id of ['stop','dark','advance'])bind(id,()=>api(id==='dark'?'blackout':id,{token:state.token}))
+function update(s){
+ const changed=s.token!==state.token||s.active!==state.active
+ state=s
+ if(changed){
+  if(s.active){
+   if(name!==s.name||JSON.stringify(values)!==JSON.stringify(s.values))selectMode(s.name,s.values)
+   $('target').value=s.target;$('target').onchange()
+  }
+  document.querySelectorAll('main input,main select,main button,#target,#preview,#go,#check').forEach(e=>e.disabled=s.active)
+  $('remove').disabled=s.active||!$('preset').value
+  $('stop').disabled=!s.active
+  $('dark').disabled=!s.active||s.preview||s.target==='Camera only'
+  if(!s.active&&s.token){$('target').selectedIndex=0;$('target').onchange()}
+  if(s.log)loadHistory(s.log).catch(fail)
+ }
+ $('operation').textContent=s.active?(s.stopping?(s.dark?'Blackout requested':'Stopping'):!s.ready?'Connecting':s.preview?'Live preview':s.waiting||'Running'):s.token?(s.error?'Run error':s.stopping?'Stopped':'Complete'):'Idle'
+ $('info').textContent=s.token?[pretty(s.name),s.target,Math.max(0,Math.floor((s.ended||Date.now()/1000)-s.started))+' s',s.dmx&&s.active?'DMX open':'',s.exposure?'Shutter '+Math.round(s.exposure*10000)/10+' ms':''].filter(Boolean).join(' · '):'No active session'
+ if(s.error&&changed)fail(s.error)
+ $('advance').hidden=!s.waiting||s.stopping
+ $('advance').textContent='Start '+s.waiting
+ $('previewBox').hidden=!(s.active&&(s.preview||s.score!==undefined))
+ if(!$('previewBox').hidden && $('previewBox').previousElementSibling!==$('desc')){
+  $('desc').after($('previewBox'))
+ }
+ $('plot').parentElement.hidden=Boolean(s.active&&s.preview)
+ if(!$('previewBox').hidden){
+  $('meter').value=s.score||0
+  $('score').textContent=s.paused?'Paused':s.stalled?'Stalled':(s.score??0).toFixed(1)+'%'
+  if(!liveLoading&&s.score!==undefined){
+   liveLoading=true
+   $('video').onload=$('video').onerror=()=>{liveLoading=false}
+   $('video').src='/live?t='+Date.now()
+  }
+ }
+ if(s.log&&s.log!==lastLog){lastLog=s.log;loadHistory(s.log).catch(fail)}
+}
+async function get(path){const r=await fetch(path);if(!r.ok)throw Error('Session file unavailable');return r.json()}
+async function loadHistory(preferred){
+ const ids=await get('/history')
+ options($('sessions'),ids.map(id=>[id,id.replace(/_([a-f0-9]{8})_(\d{8})_/,' · $2 · ').replaceAll('_',' ')]))
+ if(ids.includes(preferred))$('sessions').value=preferred
+ await review()
+}
+async function review(){
+ const key=$('sessions').value
+ $('csv').hidden=!key
+ if(!key){$('count').textContent='No sessions yet';return}
+ const data=await get('/review?id='+key)
+ if(key!==$('sessions').value)return
+ $('csv').href='/csv?id='+key
+ $('count').textContent=data.rows.filter(r=>r.status==='ok').length+' saved / '+data.rows.length+' logged'
+ if($('log').textContent!==data.log){$('log').textContent=data.log;$('log').scrollTop=$('log').scrollHeight}
+ const strip=$('strip')
+ if(strip.dataset.key!==key){strip.replaceChildren();strip.dataset.key=key}
+ data.rows.slice(strip.childElementCount).forEach(r=>{
+  const i=strip.childElementCount,src='/frame?id='+key+'&index='+i
+  const b=document.createElement('button'),img=new Image()
+  b.textContent='#'+r.frame+' · '+r.status;b.title=[r.file,r.detail,r.wallclock].join(' · ')
+  if(r.file){
+   img.loading='lazy';img.alt='Image unavailable';img.src=src;b.prepend(img)
+   b.onclick=()=>{$('large').src=src;$('caption').textContent=b.title;$('photo').showModal()}
+  }
+  strip.append(b)
+ })
+}
+$('sessions').onchange=()=>review().catch(fail)
+bind('refresh',()=>loadHistory($('sessions').value))
+async function poll(){
+ try{
+  const s=await api('state')
+  if(!busy)update(s)
+  if(s.active&&s.log&&$('sessions').value===s.log&&Date.now()-lastReview>1200){
+   lastReview=Date.now();review().catch(fail)
+  }
+ }catch(e){fail('Console disconnected. Check the server and fixture.')}
+ setTimeout(poll,state.active?250:850)
+}
+async function init(){
+ const data=await api('init')
+ configs=data.configs;presets=data.presets;names=Object.keys(configs)
+ if(!data.dmx){
+  $('target').options[2].remove()
+  $('dark').hidden=true
+ }
+ if(!data.dmx){
+  $('target').title='Camera only. Lighting programs are illustrative.'
+  $('devices').insertAdjacentHTML('afterend','<a href="/guide#rig" target="_blank" rel="noopener">Calibration ↗</a>')
+ }
+ $('devices').textContent=(data.profile||'Uncalibrated')+' · '+(data.dmx?data.port:'DMX off')+' · DCC unchecked'
+ $('devices').title='Close the console and run Calibrate Camera.bat to measure or switch cameras.'
+ selectMode('pixilation');await loadHistory();poll()
+}
+init().catch(fail)
+</script></html>
+

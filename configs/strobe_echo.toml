@@ -1,0 +1,60 @@
+# ==========================================================
+#  06 STROBE ECHO - multiple frozen copies in one frame
+# ==========================================================
+
+[session]
+folder = "C:/DanceLab-MultiCamera/StrobeEcho"
+filename_template = "Echo_[Counter 4 digit]"
+
+[camera]
+shutter = "1"                # 0.5 - 2 s. Studio must be DARK on the dancer (screen lit, dancer not)
+iso = "100"
+aperture = ""
+capture_command = "capturenoaf"   # liveview_capture when trigger.mode = "motion"
+restart_liveview_after_capture = false
+stop_liveview_at_end = true
+
+[trigger]
+mode = "interval"            # interval | motion (start the echo when a big move begins)
+interval_s = 4.0
+start_delay_s = 3.0
+threshold = 20.0
+max_threshold = 0
+confirm_updates = 2
+cooldown_s = 1.0
+arm_delay_s = 3.0
+show_meter = true
+
+[echo]
+source = "software"          # software (exact count, ~25-30 ms flashes) | fixture (blinder's strobe channel)
+echoes = 6                   # software: exact flashes spread evenly over the exposure (0 = use hz)
+hz = 8                       # software, when echoes = 0
+pulse_ms = 30                # software flash length. Min ~25 ms at 40 Hz DMX refresh
+fixture_strobe_value = 180   # fixture: strobe channel 0-255 (slow -> fast). Measure: tools/dmx_test.py
+level = 1.0
+base_level = 0.0             # >0 = soft continuous trail between the echoes (echo + bend hybrid)
+segments = "ABCD"
+idle_level = 0.0
+
+[motion]
+method = "greenscreen"
+score_mode = "body"
+compare_ms = 150
+green_min = 60
+green_dominance = 25
+smooth = 1
+min_body_percent = 0.5
+roi = [0.0, 0.0, 1.0, 1.0]
+pixel_threshold = 25
+analysis_width = 160
+max_fps = 25
+
+[smoke]
+mode = "off"
+burst_s = 2.0
+every = 10
+settle_s = 4.0
+
+[run]
+max_frames = 0
+max_minutes = 0

@@ -1,0 +1,57 @@
+# ==========================================================
+#  04 FREEZE POSE - move, freeze, click
+#  Every held pose after a movement becomes a sharp frame.
+# ==========================================================
+
+[session]
+folder = "C:/DanceLab-MultiCamera/FreezePose"
+filename_template = "Pose_[Counter 4 digit]"
+
+[camera]
+shutter = "1/250"
+iso = "800"                  # fixed: otherwise the last script's ISO carries over
+aperture = ""
+capture_command = "liveview_capture"
+restart_liveview_after_capture = false
+stop_liveview_at_end = true
+
+[trigger]
+move_threshold = 8.0         # a real move: change above this ... (tested 2026-11-30, no green screen, room light on. Green screen: ~20)
+min_move_s = 0.3             # ... lasting at least this long
+still_threshold = 2.0        # then stillness: change below this ... (standing still measured 0-1.5%)
+hold_s = 0.35                # ... held this long  -> SHOT
+                             # (raise hold_s for statue-like holds, lower for quick snaps)
+require_move = true          # false = any stillness fires (pose timer, repeats after cooldown)
+cooldown_s = 1.0
+arm_delay_s = 3.0
+show_meter = true
+
+[motion]
+method = "difference"          # greenscreen | difference (no green screen). tested 2026-11-30, no green screen, room light on
+score_mode = "body"
+compare_ms = 150
+green_min = 60
+green_dominance = 25
+smooth = 1
+min_body_percent = 0.5
+roi = [0.0, 0.0, 1.0, 1.0]
+pixel_threshold = 12          # difference method only
+analysis_width = 160
+max_fps = 25
+
+[light]
+sync = "window"
+level = 1.0
+segments = "ABCD"
+idle_level = 0.0
+ready_glow = 0.0             # glow after a move is detected = "freeze now!" cue for the dancer. e.g. 0.06
+
+[smoke]
+mode = "off"                 # off | before_start | every_seconds
+burst_s = 2.0
+every = 60
+settle_s = 5.0
+
+[run]
+max_frames = 0
+max_minutes = 0

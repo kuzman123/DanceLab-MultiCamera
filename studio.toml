@@ -1,0 +1,28 @@
+# DanceLab Multi-Camera. Camera profiles override the rehearsal estimates below.
+[dcc]
+url = "http://127.0.0.1:5513"
+timeout_s = 5
+transfer_timeout_s = 20
+
+[dmx]
+# Only opt in after configuring your own fixtures and serial interface.
+enabled = false
+driver = "dummy"
+port = ""
+refresh_hz = 40
+frame_channels = 512
+# Add [[fixtures]] sections for your own hardware here.
+
+[smoke]
+enabled = false
+
+[timing]
+# Placeholder values for rehearsal and uncalibrated camera-only operation.
+shutter_latency_ms = 150
+jitter_ms = 30
+liveview_latency_ms = 150
+liveview_jitter_ms = 30
+window_extra_ms = 20
+
+[logging]
+log_dir = "logs"

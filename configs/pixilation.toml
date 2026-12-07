@@ -1,0 +1,44 @@
+# ==========================================================
+#  01 PIXILATION - fixed interval, sharp frames
+#  The dancer becomes a stop-motion puppet.
+# ==========================================================
+
+[session]
+folder = "C:/DanceLab-MultiCamera/Pixilation"
+filename_template = "Pix_[Counter 4 digit]"
+
+[camera]
+shutter = "1/250"            # fast = sharp. "" = leave camera as it is
+iso = "800"                  # fixed: otherwise the last script's ISO carries over
+aperture = ""
+capture_command = "capturenoaf"   # capturenoaf (manual focus, recommended) | capture | liveview_capture
+
+[timing]
+interval_s = 3.0             # seconds between frames (camera + transfer must keep up)
+start_delay_s = 3.0          # pause after start before the first frame
+
+[light]
+sync = "window"              # window = light ON around the exposure (sharp, fast shutter)
+                             # inside = short flash inside a slow exposure (the light freezes the dancer)
+                             # none   = DMX light not used for captures
+idle_level = 0.0             # blinder level between frames (0 = dark)
+level_cycle = [1.0]          # brightness per frame, repeats. e.g. [1.0, 0.5] = bright/dim alternating
+segment_cycle = ["ABCD"]     # segments per frame, repeats. e.g. ["A", "B"] = alternating left / right lamp
+
+[cue]
+# Pose cue: soft blink just before each frame so the dancer knows when to hold a pose
+enabled = false
+lead_s = 0.6                 # how long before the frame the cue blinks
+level = 0.12
+duration_ms = 120
+segments = "ABCD"
+
+[smoke]
+mode = "off"                 # off | before_start | every_frames | every_seconds
+burst_s = 2.0
+every = 30                   # frames or seconds, depending on mode
+settle_s = 4.0               # wait after the burst before shooting continues
+
+[run]
+max_frames = 0               # 0 = until Ctrl+C
+max_minutes = 0

@@ -1,0 +1,47 @@
+# ==========================================================
+#  02 BEAT LOCK - frames + light hits locked to the music
+# ==========================================================
+
+[session]
+folder = "C:/DanceLab-MultiCamera/BeatLock"
+filename_template = "Beat_[Counter 4 digit]"
+
+[camera]
+shutter = "1/250"            # window sync: fast shutter.  inside sync: 1/4 .. 1/2
+iso = "800"                  # fixed: otherwise the last script's ISO carries over
+aperture = ""
+capture_command = "capturenoaf"
+
+[music]
+audio_file = ""              # WAV file (convert MP3 -> WAV first). "" = no playback, count-in mode
+bpm = 120.0
+first_beat_s = 0.0           # where beat 1 of bar 1 is in the track (seconds). Find it in your DAW.
+beats_per_bar = 4
+start_bar = 1                # first bar to shoot
+end_bar = 0                  # last bar to shoot (0 = until the track ends)
+audio_latency_ms = 0         # if hits look EARLY vs the music, raise this (e.g. 40-120)
+count_in_bars = 1            # only without audio_file: blinks before the beat clock starts
+
+[capture]
+every_beats = 2              # 1 = every beat, 2 = every 2nd, 4 = every bar (at 4/4)
+offset_beats = 0             # shift which beats are captured (0 = downbeats when every_beats = 4)
+sync = "window"              # window = light around a fast exposure (sharp)
+                             # inside = slow exposure, short light pulse ON the beat freezes the dancer
+
+[light]
+downbeat_level = 1.0         # beat 1 of each bar
+beat_level = 0.5             # other beats
+capture_level = 0            # 0 = captured frames use the levels above; or a fixed level 0..1
+pulse_all_beats = true       # pulse the light on every beat (visual metronome for the dancer)
+pulse_ms = 80                # pulse length (inside sync: this is the "flash" in the frame)
+segments_by_beat = ["ABCD"]  # per beat in bar, e.g. ["A","B"] = left / right lamp per beat (C, D = dark on this box)
+idle_level = 0.0
+
+[smoke]
+mode = "off"                 # off | before_start   (bursts mid-song would break the beat timing)
+burst_s = 2.0
+settle_s = 4.0
+
+[run]
+max_frames = 0
+max_minutes = 0

@@ -1,0 +1,42 @@
+# ==========================================================
+#  07 CHRONO TAKES - timed bursts, one folder per take
+# ==========================================================
+
+[session]
+folder = "C:/DanceLab-MultiCamera/Chrono"         # takes go into Chrono/Take001, Chrono/Take002 ...
+filename_template = "Take_[Counter 4 digit]"
+
+[camera]
+shutter = "1/500"            # fast: these frames get composited side by side
+iso = "800"                  # fixed: otherwise the last script's ISO carries over
+aperture = ""
+capture_command = "capturenoaf"
+
+[take]
+frames = 12                  # frames per take
+frame_interval_s = 2.0       # rhythm inside a take. Too fast for your camera = frames come later (logged)
+takes = 0                    # 0 = until you quit
+first_take = 1               # numbering start (continue a session: set to the next number)
+between = "enter"            # enter = wait for Enter before each take | auto = pause_s then next
+pause_s = 5.0
+folder_per_take = true
+
+[light]
+mode = "hold"                # hold = light ON for the whole take (smooth, simple)
+                             # window = light only around each exposure (strobe-like for the dancer)
+level = 1.0
+segments = "ABCD"
+idle_level = 0.0
+countdown_blinks = 3         # blinks before GO (0 = no countdown)
+countdown_level = 0.25
+countdown_interval_s = 0.5   # blink rhythm; GO comes one interval after the last blink
+
+[smoke]
+mode = "off"                 # off | before_start | every_frames (= before every Nth take start)
+burst_s = 2.0
+every = 1
+settle_s = 4.0
+
+[run]
+max_frames = 0
+max_minutes = 0
