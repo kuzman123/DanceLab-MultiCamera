@@ -8,6 +8,10 @@ Photograph movement with one DigiCamControl-compatible camera at a time. Save se
 
 > **Testing status** — Automated tests use simulated cameras and synthetic images. The screen method still needs verification on physical cameras. A passing result measures consistency and can include a systematic display delay.
 
+![Freeze Pose movement and hold thresholds](docs/screenshots/freeze-pose.png)
+
+*Freeze Pose in rehearsal. The shaded interval shows how long the dancer must hold still before capture.*
+
 ## Get this edition
 
 [Download the multi-camera ZIP](https://github.com/kuzman123/DanceLab-MultiCamera/archive/refs/heads/main.zip) and extract it to a writable folder. To use Git instead, run the following in PowerShell.
@@ -59,3 +63,13 @@ Only one application should control a camera at any time.
 | 07 Chrono Takes | Numbered sequences | Countdown cues and take lighting |
 
 Big Move, Freeze Pose and motion-triggered long exposures require working live view. A camera that supports ordinary tethered capture may lack live-view capture. Read the [operator guide](HOWTO.md) for settings, calibration errors, data storage and recovery.
+
+## Interface screenshots
+
+These screenshots show the running console in Rehearsal with DMX off. The [operator guide](HOWTO.md) illustrates every mode. Select an image to see the controls at full size.
+
+| Beat Lock | Chrono Takes |
+| --- | --- |
+| ![Beat Lock beat grid](docs/screenshots/beat-lock.png) | ![Chrono Takes numbered frames](docs/screenshots/chrono-takes.png) |
+| **Strobe Echo** | **Simulated live preview** |
+| ![Strobe Echo pulse timing](docs/screenshots/strobe-echo.png) | ![Big Move simulated dancer and motion meter](docs/screenshots/motion-preview.png) |

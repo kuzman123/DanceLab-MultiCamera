@@ -30,6 +30,8 @@
 
 ## First rehearsal
 
+![Big Move simulated dancer and motion meter](docs/screenshots/motion-preview.png)
+
 1. Choose **01 Pixilation**. Leave the bottom selector on **Rehearsal**. No camera, cable or DigiCamControl is needed.
 
 1. Set **Interval** to 3 seconds and **Frame limit** to 3. Scroll inside Run settings if the last controls are below the fold. Leave shutter at 1/250 and ISO at 800.
@@ -207,9 +209,13 @@ Choose an interval longer than the measured JPEG cycle. Allow extra time for lon
 
 ## 01 · Pixilation
 
+![Pixilation interval sequence](docs/screenshots/pixilation.png)
+
 Use for stop motion or a pose sequence. Start at 3 s, 1/250, ISO 800. With optional DMX enabled, turn on **Pose cue light** for three startup blinks followed by a soft blink before each scheduled shot. Set **Cue lead time (s)** to give the dancer time to hold still. The default is 0.6 s. Off leaves normal capture lighting unchanged. In Advanced settings enter levels such as `1,0.5,1` to repeat a brightness cycle. The graph repeats your level cycle. Select inside sync only with a sufficiently slow shutter and controlled ambient light.
 
 ## 02 · Beat Lock
+
+![Beat Lock beat grid](docs/screenshots/beat-lock.png)
 
 Enter a PCM WAV path on this PC or leave it empty for manual count-in. Enter the tempo and first beat offset in seconds. At 120 BPM, every two beats gives only 1 s between photographs. Try every four beats for 2 s. Calculate spacing as `60 × beats / BPM`.
 
@@ -217,15 +223,21 @@ Use Advanced settings to select the start and end bars for a file, beats per bar
 
 ## 03 · Big Move
 
+![Big Move threshold crossing](docs/screenshots/big-move.png)
+
 Capture the movement after a threshold crossing. For this room use difference detection, pixel threshold 12, movement threshold 8% and room lights on. The comparison measures the changed fraction of the image. Preview stillness, gestures and full moves. Place the threshold between small and large movements. Lower it if nothing fires. Increase it if small gestures trigger.
 
 Cooldown suppresses repeat shots. Burst frames adds photographs after each trigger, subject to camera transfer time. For the mock dancer, select greenscreen under Advanced settings. It measures changing silhouette area, so the scores differ from room measurements.
 
 ## 04 · Freeze Pose
 
+![Freeze Pose movement and hold thresholds](docs/screenshots/freeze-pose.png)
+
 Start with movement above 8% for 0.3 s, then stillness at or below 2% for 0.35 s. Hold the pose beyond the shutter delay. Lengthen Hold for deliberate pauses. Raise Still slightly if hair or breathing prevents capture. Turn Require move off to use stillness alone. Use greenscreen for the mock dancer and difference for this room.
 
 ## 05 · Motion Bend
+
+![Motion Bend rear burst](docs/screenshots/motion-bend.png)
 
 Start at 0.5 s, ISO 100, interval 3 s. With camera only, adjust continuous light for the intended blur. The following programs require optional lighting. Rear burst puts the sharp pose at the end of a trail. Front burst anchors the start. Comet in and out change brightness gradually. Continuous gives an even blur. Sweep moves between A and B. Pulse trail adds flashes above the baseline.
 
@@ -233,11 +245,15 @@ Use the advanced controls belonging to the chosen program. For a rear burst, adj
 
 ## 06 · Strobe Echo
 
+![Strobe Echo pulse timing](docs/screenshots/strobe-echo.png)
+
 For repeated copies you need timed lighting. With camera only, expect ambient blur. With compatible DMX lighting, start with software source, 1 s, ISO 100, six echoes, 30 ms pulse and 4 s interval. The dancer should travel across the frame so copies separate. Echoes 0 selects rate in Hz. Reduce echo count or increase shutter duration if pulses are too close. Base level adds a connecting trail. Avoid overlapping bright copies.
 
 Fixture source uses a free-running hardware strobe. Its value is a fixture control value, not a frequency. The graph shows the output envelope and cannot predict pulse phase or exact count. Use software for a specified number of flashes.
 
 ## 07 · Chrono Takes
+
+![Chrono Takes numbered frames](docs/screenshots/chrono-takes.png)
 
 Start with 12 frames at 2 s intervals, 1/500 and ISO 800. Set First take to an unused number. For one sequence set Takes to 1. With Between takes set to Enter, start the run, then click **Start Take001** or the displayed number when everyone is ready. With DMX enabled, countdown blinks precede capture. Without DMX, the countdown delay still applies. Auto uses the configured pause between takes.
 
